@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML 学习笔记</title>
+  <style>
+    body {
+      max-width: 46rem;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem 4rem;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, "Noto Sans Mono CJK SC", "Microsoft YaHei", monospace;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #111;
+      background: #fff;
+    }
+    h1 { font-size: 1.35rem; }
+    h2 { font-size: 1.1rem; margin-top: 2.5rem; }
+    h1, h2 { font-weight: 600; }
+    code {
+      font-size: 0.95em;
+      background: #f2f2f2;
+      padding: 0.05em 0.25em;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 0.8rem 1rem;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      line-height: 1.6;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.95em;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.35rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f5f5f5; font-weight: 600; }
+    ol, ul { padding-left: 1.6rem; }
+    li { margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<main>
+
+<h1>HTML 学习笔记</h1>
+
+<h2>一、最小结构</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;页面标题（显示在标签页上）&lt;/title&gt;
+  &lt;link rel="stylesheet" href="assets/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;页面上唯一的一级标题&lt;/h1&gt;
+  &lt;p&gt;正文。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<ul>
+  <li><code>&lt;!DOCTYPE html&gt;</code>：告诉浏览器这是 HTML5，不写会进入“怪异模式”，盒模型会变。</li>
+  <li><code>&lt;html lang="zh-CN"&gt;</code>：声明语言，影响读屏发音和浏览器翻译提示。</li>
+  <li><code>&lt;head&gt;</code> 里装的是给浏览器看的东西（编码、标题、样式、图标），<code>&lt;body&gt;</code> 里才是给人看的。</li>
+  <li><code>&lt;meta charset="UTF-8"&gt;</code> 必须写在 <code>&lt;head&gt;</code> 最前面，否则中文可能变乱码。</li>
+  <li><code>&lt;meta name="viewport"&gt;</code> 是手机适配的前提，不写手机上会按 980px 缩放着显示。</li>
+</ul>
+
+<h2>二、常用标签</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">标签</th>
+      <th scope="col">用途</th>
+      <th scope="col">备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>h1</code>–<code>h6</code></td>
+      <td>标题</td>
+      <td>按层级用，一页只一个 <code>h1</code></td>
+    </tr>
+    <tr>
+      <td><code>p</code></td>
+      <td>段落</td>
+      <td>不要用 <code>&lt;br&gt;</code> 手动换行排版</td>
+    </tr>
+    <tr>
+      <td><code>a</code></td>
+      <td>链接</td>
+      <td><code>href</code> 必填，跳页用</td>
+    </tr>
+    <tr>
+      <td><code>button</code></td>
+      <td>按钮</td>
+      <td>触发 JS 动作用</td>
+    </tr>
+    <tr>
+      <td><code>img</code></td>
+      <td>图片</td>
+      <td><code>src</code> + <code>alt</code> 必填</td>
+    </tr>
+    <tr>
+      <td><code>ul</code> / <code>ol</code> / <code>li</code></td>
+      <td>列表</td>
+      <td>导航、菜单本质上都是列表</td>
+    </tr>
+    <tr>
+      <td><code>div</code> / <code>span</code></td>
+      <td>无语义容器</td>
+      <td>没有更好的选择时才用</td>
+    </tr>
+    <tr>
+      <td><code>strong</code> / <code>em</code></td>
+      <td>强调</td>
+      <td>语义上的重点，不是“加粗工具”</td>
+    </tr>
+    <tr>
+      <td><code>code</code> / <code>pre</code></td>
+      <td>代码</td>
+      <td><code>pre</code> 保留空白</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>三、属性</h2>
+
+<ul>
+  <li><code>class</code>：可以重复，用来挂样式（<code>.card</code>）。</li>
+  <li><code>id</code>：必须唯一，用来做锚点（<code>#notes</code>）和 JS 查找（<code>querySelector('#notes')</code>）。</li>
+  <li><code>data-*</code>：自定义数据，如 <code>data-tab="css"</code>，JS 里用 <code>element.dataset.tab</code> 读。</li>
+  <li><code>alt</code>：图片的描述，图片加载失败时显示，读屏软件靠它念出来。</li>
+</ul>
+
+<h2>四、表单</h2>
+
+<pre><code>&lt;label for="email"&gt;邮箱&lt;/label&gt;
+&lt;input id="email" name="email" type="email" placeholder="you@example.com" required&gt;</code></pre>
+
+<ul>
+  <li><code>label</code> 的 <code>for</code> 要等于 <code>input</code> 的 <code>id</code>，点文字也能聚焦输入框。</li>
+  <li><code>type</code> 决定键盘和校验：<code>text</code> / <code>email</code> / <code>password</code> / <code>number</code> / <code>checkbox</code> / <code>radio</code> / <code>range</code> / <code>date</code>。</li>
+  <li>表单提交默认会刷新页面，用 JS 接管时要 <code>e.preventDefault()</code>。</li>
+</ul>
+
+<h2>五、踩的坑</h2>
+
+<ol>
+  <li><code>&lt;img&gt;</code> 只写 <code>src</code> 不写 <code>alt</code>，检查工具会报无障碍问题。</li>
+  <li>用 <code>&lt;div onclick&gt;</code> 当按钮：鼠标能点，键盘按不了。应该直接用 <code>&lt;button&gt;</code>。</li>
+  <li>路径写错：<code>assets/style.css</code> 是相对当前 HTML 文件的路径，少一层或多一层都 404。</li>
+  <li>中文乱码：<code>&lt;meta charset&gt;</code> 没写或写在了 <code>&lt;title&gt;</code> 后面。</li>
+  <li>把 <code>&lt;br&gt;</code> 当排版工具。</li>
+</ol>
+
+<h2>六、接下来要学习的</h2>
+
+<ul>
+  <li><code>&lt;picture&gt;</code> 与响应式图片</li>
+  <li><code>&lt;dialog&gt;</code> 原生弹窗</li>
+  <li>结构化数据（JSON-LD）</li>
+</ul>
+
+</main>
+</body>
+</html>
